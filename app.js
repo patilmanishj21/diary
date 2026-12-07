@@ -27,7 +27,10 @@ const settingsToggle = document.getElementById("settings-toggle");
 const settingsView = document.getElementById("settings-view");
 const settingFont = document.getElementById("setting-font");
 const settingSize = document.getElementById("setting-size");
+const settingGoogleClient = document.getElementById("setting-google-client");
+const settingGoogleApi = document.getElementById("setting-google-api");
 const settingsReset = document.getElementById("settings-reset");
+const driveSyncBtn = document.getElementById("drive-sync-btn");
 const readView = document.getElementById("read-view");
 const readPrev = document.getElementById("read-prev");
 const readNext = document.getElementById("read-next");
@@ -56,6 +59,9 @@ const DEFAULT_SETTINGS = {
   size: "m",
   desk: "slate",
   paper: "cream",
+  googleClientId: "",
+  googleApiKey: "",
+  driveFileId: "",
 };
 
 const FONT_MAP = {
@@ -118,6 +124,8 @@ function applySettings(settings) {
 
   settingFont.value = settings.font;
   settingSize.value = settings.size;
+  if (settingGoogleClient) settingGoogleClient.value = settings.googleClientId || "";
+  if (settingGoogleApi) settingGoogleApi.value = settings.googleApiKey || "";
 
   document.querySelectorAll("[data-desk]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.desk === settings.desk);
@@ -463,10 +471,11 @@ function renderSummary() {
   });
 }
 
-function setModeButtons({ summary = false, read = false, settings = false } = {}) {
+function setModeButtons({ summary = false, read = false, settings = false, sync = false } = {}) {
   summaryToggle.disabled = summary;
   readToggle.disabled = read;
   settingsToggle.disabled = settings;
+  if (driveSyncBtn) driveSyncBtn.disabled = sync;
 }
 
 function openSummary() {
@@ -476,7 +485,7 @@ function openSummary() {
   desk.classList.add("is-summary");
   summaryToggle.setAttribute("aria-expanded", "true");
   summaryToggle.textContent = "Back to diary";
-  setModeButtons({ read: true, settings: true });
+  setModeButtons({ read: true, settings: true, sync: true });
   renderSummary();
   summaryFilter.focus();
 }
@@ -562,7 +571,7 @@ function openRead() {
   desk.classList.add("is-reading");
   readToggle.setAttribute("aria-expanded", "true");
   readToggle.textContent = "Back to diary";
-  setModeButtons({ summary: true, settings: true });
+  setModeButtons({ summary: true, settings: true, sync: true });
   renderReadPage();
 }
 
@@ -583,6 +592,7 @@ function openSettings() {
   settingsToggle.textContent = "Back to diary";
   setModeButtons({ summary: true, read: true });
   applySettings(loadSettings());
+  if (settingGoogleClient) settingGoogleClient.focus();
 }
 
 function closeSettings(restoreButtons = true) {
@@ -649,8 +659,34 @@ document.querySelectorAll("[data-paper]").forEach((btn) => {
 });
 
 settingsReset.addEventListener("click", () => {
-  saveSettings({ ...DEFAULT_SETTINGS });
+  const current = loadSettings();
+  saveSettings({
+    ...DEFAULT_SETTINGS,
+    googleClientId: current.googleClientId || "",
+    googleApiKey: current.googleApiKey || "",
+    driveFileId: current.driveFileId || "",
+  });
   applySettings(loadSettings());
+});
+
+settingGoogleClient.addEventListener("change", () => {
+  updateSetting({ googleClientId: settingGoogleClient.value.trim() });
+  if (typeof maybeInitDriveClient === "function") maybeInitDriveClient();
+});
+settingGoogleClient.addEventListener("blur", () => {
+  updateSetting({ googleClientId: settingGoogleClient.value.trim() });
+});
+
+settingGoogleApi.addEventListener("change", () => {
+  updateSetting({ googleApiKey: settingGoogleApi.value.trim() });
+  if (typeof maybeInitDriveClient === "function") maybeInitDriveClient();
+});
+settingGoogleApi.addEventListener("blur", () => {
+  updateSetting({ googleApiKey: settingGoogleApi.value.trim() });
+});
+
+driveSyncBtn.addEventListener("click", () => {
+  if (typeof syncToDrive === "function") syncToDrive();
 });
 
 readPrev.addEventListener("click", () => turnRead(-1));

@@ -19,14 +19,33 @@
         <div class="mast-actions">
           <button type="button" id="summary-toggle" class="mast-btn" aria-expanded="false">Summary</button>
           <button type="button" id="read-toggle" class="mast-btn" aria-expanded="false">Read</button>
+          <button type="button" id="drive-sync-btn" class="mast-btn">Sync to Drive</button>
           <button type="button" id="settings-toggle" class="mast-btn" aria-expanded="false">Settings</button>
         </div>
+        <p id="drive-sync-status" class="drive-sync-status" aria-live="polite"></p>
       </header>
 
       <section id="settings-view" class="settings-view" hidden>
         <div class="settings-card">
           <h2>Settings</h2>
           <p class="settings-note">Saved on this device only.</p>
+
+          <fieldset class="settings-fieldset">
+            <legend>Google Drive sync</legend>
+            <p class="settings-help">
+              One-time setup: create a Google Cloud OAuth client (Web) + API key with
+              <strong>Google Drive API</strong> enabled. Add authorized origin:
+              <code>https://patilmanishj21.github.io</code>
+            </p>
+            <label class="settings-field">
+              <span>Google Client ID</span>
+              <input id="setting-google-client" type="text" placeholder="….apps.googleusercontent.com" autocomplete="off" />
+            </label>
+            <label class="settings-field">
+              <span>Google API Key</span>
+              <input id="setting-google-api" type="password" placeholder="API key" autocomplete="off" />
+            </label>
+          </fieldset>
 
           <label class="settings-field">
             <span>Writing font</span>
@@ -240,6 +259,9 @@
         </section>
       </div>
     </div>
+    <script src="drive-sync.js"></script>
     <script src="app.js"></script>
+    <script async defer src="https://apis.google.com/js/api.js" onload="onGapiLoaded()"></script>
+    <script async defer src="https://accounts.google.com/gsi/client" onload="onGisLoaded()"></script>
   </body>
 </html>
