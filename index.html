@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Literata:opsz,wght@7..72,400;7..72,600&family=Outfit:wght@400;500;600&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="desk">
+      <header class="mast">
+        <p class="brand">Diary</p>
+        <div class="mast-actions">
+          <button type="button" id="summary-toggle" class="mast-btn" aria-expanded="false">Summary</button>
+          <button type="button" id="read-toggle" class="mast-btn" aria-expanded="false">Read</button>
+          <button type="button" id="settings-toggle" class="mast-btn" aria-expanded="false">Settings</button>
+        </div>
+      </header>
+
+      <section id="settings-view" class="settings-view" hidden>
+        <div class="settings-card">
+          <h2>Settings</h2>
+          <p class="settings-note">Saved on this device only.</p>
+
+          <label class="settings-field">
+            <span>Writing font</span>
+            <select id="setting-font">
+              <option value="hand">Handwriting · Caveat</option>
+              <option value="casual">Casual · Patrick Hand</option>
+              <option value="book">Book · Literata</option>
+              <option value="clean">Clean · Outfit</option>
+            </select>
+          </label>
+
+          <label class="settings-field">
+            <span>Writing size</span>
+            <select id="setting-size">
+              <option value="s">Small</option>
+              <option value="m">Medium</option>
+              <option value="l">Large</option>
+            </select>
+          </label>
+
+          <fieldset class="settings-fieldset">
+            <legend>Desk background</legend>
+            <div class="swatch-row" id="setting-desk" role="radiogroup" aria-label="Desk background">
+              <button type="button" class="swatch" data-desk="slate" title="Slate" style="--swatch:#3d4a52"></button>
+              <button type="button" class="swatch" data-desk="forest" title="Forest" style="--swatch:#2f4a3c"></button>
+              <button type="button" class="swatch" data-desk="ink" title="Ink" style="--swatch:#1a1f2a"></button>
+              <button type="button" class="swatch" data-desk="dusk" title="Dusk" style="--swatch:#4a3f55"></button>
+              <button type="button" class="swatch" data-desk="sand" title="Sand" style="--swatch:#6b5e4e"></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="settings-fieldset">
+            <legend>Paper color</legend>
+            <div class="swatch-row" id="setting-paper" role="radiogroup" aria-label="Paper color">
+              <button type="button" class="swatch light" data-paper="cream" title="Cream" style="--swatch:#f3f1e8"></button>
+              <button type="button" class="swatch light" data-paper="white" title="White" style="--swatch:#fafafa"></button>
+              <button type="button" class="swatch light" data-paper="mint" title="Mint" style="--swatch:#e8f0ea"></button>
+              <button type="button" class="swatch light" data-paper="blush" title="Blush" style="--swatch:#f3e9ea"></button>
+              <button type="button" class="swatch light" data-paper="fog" title="Fog" style="--swatch:#e8ecef"></button>
+            </div>
+          </fieldset>
+
+          <button type="button" id="settings-reset" class="mast-btn ghost settings-reset">Reset to defaults</button>
+        </div>
+      </section>
+
+      <section id="read-view" class="read-view" hidden>
+        <div class="read-book" aria-label="Diary reading">
+          <button type="button" id="read-prev" class="read-nav" aria-label="Previous page">‹</button>
+          <article class="read-page">
+            <div class="read-page-inner">
+              <p id="read-progress" class="read-progress"></p>
+              <div class="read-meta">
+                <h2 id="read-date"></h2>
+                <span id="read-star" class="star-mark" hidden>★</span>
+              </div>
+              <p id="read-location" class="read-location"></p>
+              <div id="read-mood" class="read-mood"></div>
+              <h3 id="read-title" class="read-title"></h3>
+              <div id="read-body" class="read-body"></div>
+              <p id="read-empty" class="read-empty" hidden>No pages yet. Write a day first.</p>
+            </div>
+          </article>
+          <button type="button" id="read-next" class="read-nav" aria-label="Next page">›</button>
+        </div>
+      </section>
+
+      <section id="summary-view" class="summary-view" hidden>
+        <div class="summary-card">
+          <div class="summary-top">
+            <h2>Summary</h2>
+          </div>
+
+          <div class="summary-controls">
+            <label class="ctrl">
+              <span>Filter</span>
+              <input id="summary-filter" type="search" placeholder="Date, location, title…" />
+            </label>
+            <label class="ctrl">
+              <span>Mood</span>
+              <select id="summary-mood">
+                <option value="all">All</option>
+                <option value="green">Green</option>
+                <option value="yellow">Yellow</option>
+                <option value="red">Red</option>
+                <option value="none">No mood</option>
+              </select>
+            </label>
+            <label class="ctrl">
+              <span>Important</span>
+              <select id="summary-star">
+                <option value="all">All</option>
+                <option value="starred">Starred only</option>
+                <option value="unstarred">Not starred</option>
+              </select>
+            </label>
+            <label class="ctrl">
+              <span>Sort by</span>
+              <select id="summary-sort">
+                <option value="date-desc">Date · newest</option>
+                <option value="date-asc">Date · oldest</option>
+                <option value="starred">Important first</option>
+                <option value="location-asc">Location · A–Z</option>
+                <option value="location-desc">Location · Z–A</option>
+                <option value="title-asc">Title · A–Z</option>
+                <option value="title-desc">Title · Z–A</option>
+                <option value="mood">Mood · green → red</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="summary-count" class="summary-count"></p>
+
+          <div class="summary-table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Date</th>
+                  <th>Location</th>
+                  <th>Title</th>
+                  <th>Mood</th>
+                </tr>
+              </thead>
+              <tbody id="summary-body"></tbody>
+            </table>
+            <p id="summary-empty" class="summary-empty" hidden>No entries match.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="notebook" aria-label="Open diary">
+        <div class="spine" aria-hidden="true"></div>
+
+        <!-- Left: plain calendar -->
+        <section class="page page-cal" aria-label="Month grid">
+          <div class="page-inner cal-inner">
+            <div class="month-nav">
+              <button type="button" id="prev-month" aria-label="Previous month">‹</button>
+              <h1 id="month-label"></h1>
+              <button type="button" id="next-month" aria-label="Next month">›</button>
+            </div>
+            <div class="weekday-row" aria-hidden="true">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+            <div id="day-grid" class="day-grid"></div>
+          </div>
+        </section>
+
+        <!-- Right: grid diary writing page -->
+        <section class="page page-write" aria-label="Day entry">
+          <div class="page-inner write-inner">
+            <div class="editor-head">
+              <div class="date-loc">
+                <h2 id="selected-date-label">Pick a day</h2>
+                <span class="loc-sep" aria-hidden="true">·</span>
+                <label class="sr-only" for="entry-location">Location</label>
+                <input
+                  id="entry-location"
+                  class="ink-location"
+                  type="text"
+                  placeholder="Where?"
+                  disabled
+                />
+              </div>
+              <p id="save-status" class="save-status"></p>
+            </div>
+
+            <div class="meta-row">
+              <div class="feeling-row" role="group" aria-label="Feeling of the day">
+                <span class="feeling-label">Feeling</span>
+                <button type="button" class="feel-dot" data-feeling="red" aria-label="Hard day" title="Hard" disabled></button>
+                <button type="button" class="feel-dot" data-feeling="yellow" aria-label="Okay day" title="Okay" disabled></button>
+                <button type="button" class="feel-dot" data-feeling="green" aria-label="Good day" title="Good" disabled></button>
+              </div>
+              <button
+                type="button"
+                id="star-btn"
+                class="star-btn"
+                aria-pressed="false"
+                aria-label="Mark important"
+                title="Important day"
+                disabled
+              >☆</button>
+            </div>
+
+            <label class="sr-only" for="entry-title">Title</label>
+            <input
+              id="entry-title"
+              class="ink-title"
+              type="text"
+              placeholder="Dear diary…"
+              disabled
+            />
+
+            <label class="sr-only" for="entry-body">Journal</label>
+            <div class="ruled-wrap">
+              <textarea
+                id="entry-body"
+                class="ink-body"
+                placeholder="What happened today…"
+                disabled
+              ></textarea>
+            </div>
+
+            <div class="editor-actions">
+              <button type="button" id="save-btn" disabled>Keep this page</button>
+              <button type="button" id="clear-btn" class="ghost" disabled>Tear out</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
